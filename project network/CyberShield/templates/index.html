@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield | Network Security Monitor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div><div class="eyebrow">NETWORK DEFENSE • LIVE MONITORING</div><h1>CyberShield</h1>
+  <p>Packet metadata analyzer &amp; intrusion detection dashboard</p></div>
+  <div class="status"><span id="dot"></span><span id="status">STOPPED</span></div>
+</header>
+<main>
+  <div class="toolbar">
+    <button class="primary" onclick="control('start')">▶ Start monitoring</button>
+    <button onclick="control('stop')">■ Stop</button>
+    <a class="button" href="/api/export">Export CSV</a>
+    <button class="danger" onclick="clearData()">Clear data</button>
+    <span id="notice">Use only on an authorized network.</span>
+  </div>
+  <section class="cards">
+    <article><span>Total packets</span><strong id="packets">0</strong></article>
+    <article><span>TCP</span><strong id="tcp">0</strong></article>
+    <article><span>UDP</span><strong id="udp">0</strong></article>
+    <article><span>ICMP</span><strong id="icmp">0</strong></article>
+    <article class="alert-card"><span>Security alerts</span><strong id="alerts">0</strong></article>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2>Security alerts</h2><p>Behavior-based indicators; investigate before drawing conclusions.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Severity</th><th>Source IP</th><th>Detection</th><th>Details</th></tr></thead>
+    <tbody id="alertRows"><tr><td colspan="5" class="empty">No alerts yet</td></tr></tbody></table></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2>Live packet metadata</h2><p>Payload contents are not inspected or stored.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Captured</th><th>Source IP</th><th>Destination IP</th><th>Protocol</th><th>Src port</th><th>Dst port</th><th>Bytes</th></tr></thead>
+    <tbody id="packetRows"><tr><td colspan="7" class="empty">Start monitoring to view packets</td></tr></tbody></table></div>
+  </section>
+  <p class="foot" id="error"></p>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
